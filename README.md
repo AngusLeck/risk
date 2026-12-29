@@ -35,3 +35,6 @@ bump version in `setup.py`
 `g a . && g c -m "bump version"`
 `python setup.py sdist bdist_wheel`
 `twine upload dist/* --skip-existing`
+
+## Website
+A browser version lives in `site/`. Pushing to `main` publishes it to https://risk.angusdutta.com.
