@@ -37,4 +37,4 @@ bump version in `setup.py`
 `twine upload dist/* --skip-existing`
 
 ## Website
-A browser version lives in `site/`. Pushing to `main` publishes it to https://risk.angusdutta.com.
+A browser version lives in `web/`. Pushing to `main` publishes it to https://risk.angusdutta.com.
