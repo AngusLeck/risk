@@ -11,15 +11,17 @@ def recursiveMarkovChain(attackers: int, defenders: int, memoryArray, baseCase):
 
     attackDie = min(attackers, 3)
     defenseDie = min(defenders, 2)
+    # only this many pairs of dice are compared, so this many armies are lost
+    contested = min(attackDie, defenseDie)
 
-    # expected value of the chain(a,d) = \sum_l P(l)*chain(a-l, d - dd + l)
+    # expected value of the chain(a,d) = \sum_l P(l)*chain(a-l, d - c + l)
     result = sum(
         [
             # the probability of losses
             probabilityOfLosses(attackDie, defenseDie, losses)
             # the expected value of the scenario after losses
-            * recursiveMarkovChain(attackers - losses, defenders - defenseDie + losses, memoryArray, baseCase)
-            for losses in range(min(attackDie, defenseDie) + 1)
+            * recursiveMarkovChain(attackers - losses, defenders - contested + losses, memoryArray, baseCase)
+            for losses in range(contested + 1)
         ]
     )
 
