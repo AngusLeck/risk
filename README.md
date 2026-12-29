@@ -37,4 +37,4 @@ bump version in `setup.py`
 `twine upload dist/* --skip-existing`
 
 ## Website
-A browser version lives in `web/`. Pushing to `main` publishes it to https://risk.angusdutta.com.
+https://risk.angusdutta.com runs this package in the browser. Its code is in [react-python](https://github.com/AngusLeck/react-python), which includes its own copy of the package.
